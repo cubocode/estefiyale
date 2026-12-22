@@ -1,0 +1,27 @@
+DirectoryIndex index.html
+Options -Indexes
+ServerSignature Off
+
+# Cantidad de personas en la ruta: /1, /2, /4 ... muestran la misma invitación
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^([0-9]{1,2})/?$ index.html [L]
+</IfModule>
+
+<FilesMatch "\.(md|txt|log|sql|bak|old|orig|swp|ini|env|json|lock|zip|tar|gz)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header unset X-Powered-By
+  <FilesMatch "\.(js|css|woff2?|ttf|jpg|svg|mp3)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
