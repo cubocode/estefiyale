@@ -64,37 +64,114 @@ function linkWhatsapp(numero, texto) {
 
 /* ───────── Sobre de apertura ───────── */
 
-// Sello de tinta: anillos, texto en círculo y monograma, con bordes
-// irregulares y huecos de tinta como un sello de goma real.
-function SelloTinta() {
-  const anillo = 'M100,100 m-69,0 a69,69 0 1,1 138,0 a69,69 0 1,1 -138,0';
+// Sello de lacre: cera con bordes ondulados, relieve, ramas de olivo y monograma.
+const LACRE = (() => {
+  // Contorno ondulado de la cera derramada
+  const pts = [];
+  for (let i = 0; i < 160; i++) {
+    const a = (i / 160) * Math.PI * 2;
+    const r = 94 + 3.2 * Math.sin(a * 9 + 0.6) + 2 * Math.sin(a * 4 + 2.1) + 1.2 * Math.sin(a * 15);
+    pts.push(`${(100 + r * Math.cos(a)).toFixed(2)},${(100 + r * Math.sin(a)).toFixed(2)}`);
+  }
+  const borde = `M${pts.join('L')}Z`;
+
+  // Ramas de olivo siguiendo el círculo interior
+  const rama = (desde, hasta, radio) => {
+    const hojas = [];
+    const olivas = [];
+    const pasos = 9;
+    for (let i = 0; i <= pasos; i++) {
+      const t = desde + ((hasta - desde) * i) / pasos;
+      const a = (t * Math.PI) / 180;
+      const x = 100 + radio * Math.cos(a);
+      const y = 100 + radio * Math.sin(a);
+      const tang = t + (hasta > desde ? 90 : -90);
+      const tam = 1 - (i / pasos) * 0.45;
+      hojas.push({ x, y, rot: tang + 38, tam });
+      hojas.push({ x, y, rot: tang - 38 + 180 * 0, tam: tam * 0.92, lado: true });
+      if (i % 3 === 1) olivas.push({ x: 100 + (radio + 6) * Math.cos(a + 0.08), y: 100 + (radio + 6) * Math.sin(a + 0.08), r: 2.4 * tam });
+    }
+    const a1 = (desde * Math.PI) / 180, a2 = (hasta * Math.PI) / 180;
+    const tallo = `M${100 + radio * Math.cos(a1)},${100 + radio * Math.sin(a1)} A${radio},${radio} 0 0,${hasta > desde ? 1 : 0} ${100 + radio * Math.cos(a2)},${100 + radio * Math.sin(a2)}`;
+    return { hojas, olivas, tallo };
+  };
+  return { borde, ramas: [rama(205, 95, 58), rama(-70, 20, 58)] };
+})();
+
+function Relieve({ children }) {
+  // Copia clara arriba-izquierda, oscura abajo-derecha, y el color encima: efecto de relieve
   return (
-    <svg viewBox="0 0 200 200" className="sello-svg" aria-hidden="true">
+    <>
+      <g transform="translate(-1.1 -1.1)" fill="var(--lacre-luz)" stroke="var(--lacre-luz)">{children}</g>
+      <g transform="translate(1.2 1.3)" fill="var(--lacre-sombra)" stroke="var(--lacre-sombra)">{children}</g>
+      <g fill="var(--lacre-medio)" stroke="var(--lacre-medio)">{children}</g>
+    </>
+  );
+}
+
+function SelloLacre() {
+  const ramas = LACRE.ramas.map((r, k) => (
+    <g key={k}>
+      <path d={r.tallo} fill="none" strokeWidth="1.1" />
+      {r.hojas.map((h, i) => (
+        <ellipse
+          key={i}
+          cx={h.x}
+          cy={h.y}
+          rx={2.3 * h.tam}
+          ry={6.4 * h.tam}
+          transform={`rotate(${h.lado ? h.rot - 76 : h.rot} ${h.x} ${h.y}) translate(0 ${-5.5 * h.tam})`}
+          stroke="none"
+        />
+      ))}
+      {r.olivas.map((o, i) => (
+        <circle key={'o' + i} cx={o.x} cy={o.y} r={o.r} stroke="none" />
+      ))}
+    </g>
+  ));
+  return (
+    <svg viewBox="-6 -6 212 212" className="sello-svg" aria-hidden="true">
       <defs>
-        <filter id="tinta" x="-8%" y="-8%" width="116%" height="116%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="ondas" />
-          <feDisplacementMap in="SourceGraphic" in2="ondas" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="borde" />
-          <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="11" result="grano" />
-          <feColorMatrix in="grano" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3 0 0 0 2.55" result="huecos" />
-          <feComposite in="borde" in2="huecos" operator="in" />
+        <radialGradient id="cera" cx="38%" cy="32%" r="75%">
+          <stop offset="0" stopColor="#8f9e73" />
+          <stop offset=".45" stopColor="#6b7b53" />
+          <stop offset="1" stopColor="#3f4b31" />
+        </radialGradient>
+        <radialGradient id="hueco" cx="62%" cy="68%" r="80%">
+          <stop offset="0" stopColor="#7d8c62" />
+          <stop offset=".7" stopColor="#647450" />
+          <stop offset="1" stopColor="#4a5739" />
+        </radialGradient>
+        <linearGradient id="filo" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#c3cfa6" stopOpacity=".9" />
+          <stop offset=".5" stopColor="#c3cfa6" stopOpacity="0" />
+          <stop offset="1" stopColor="#26301d" stopOpacity=".6" />
+        </linearGradient>
+        <filter id="sombra-lacre" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="1.5" dy="4" stdDeviation="3.5" floodColor="#2a3020" floodOpacity=".35" />
         </filter>
-        <path id="anillo-texto" d={anillo} />
+        <filter id="brillo" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="6" />
+        </filter>
       </defs>
-      <g filter="url(#tinta)" fill="currentColor" stroke="currentColor">
-        <circle cx="100" cy="100" r="93" fill="none" strokeWidth="4.5" />
-        <circle cx="100" cy="100" r="85" fill="none" strokeWidth="1.3" />
-        <circle cx="100" cy="100" r="55" fill="none" strokeWidth="1.3" />
-        <text className="sello-ring" stroke="none">
-          <textPath href="#anillo-texto" textLength="425" lengthAdjust="spacing">
-            ESTEFI &amp; ALE · 03 · 04 · 2027 ·
-          </textPath>
-        </text>
-        <text x="100" y="108" textAnchor="middle" className="sello-mono" stroke="none">
-          E<tspan className="sello-amp" dx="2" dy="2">&amp;</tspan><tspan dx="2" dy="-2">A</tspan>
-        </text>
-        <path d="M100 133s-7-4.3-8.8-8.5c-1.3-3.1.6-6.1 3.6-6.1 1.8 0 3.1 1 3.8 2.2h.8c.7-1.2 2-2.2 3.8-2.2 3 0 4.9 3 3.6 6.1-1.8 4.2-6.8 8.5-6.8 8.5z" stroke="none" />
-        <path d="M70 100h-6M136 100h-6" strokeWidth="1.3" />
-      </g>
+
+      {/* Cera */}
+      <path d={LACRE.borde} fill="url(#cera)" filter="url(#sombra-lacre)" />
+      <path d={LACRE.borde} fill="none" stroke="url(#filo)" strokeWidth="2.2" />
+      {/* Hundido donde apoyó el sello */}
+      <circle cx="100" cy="100" r="72" fill="url(#hueco)" />
+      <circle cx="100" cy="100" r="72" fill="none" stroke="url(#filo)" strokeWidth="2" transform="rotate(180 100 100)" />
+
+      <Relieve>
+        <circle cx="100" cy="100" r="67" fill="none" strokeWidth="1.2" />
+        {ramas}
+        <text x="70" y="100" textAnchor="middle" className="lacre-letra" stroke="none">E</text>
+        <text x="131" y="138" textAnchor="middle" className="lacre-letra" stroke="none">A</text>
+        <text x="100" y="121" textAnchor="middle" className="lacre-amp" stroke="none">&amp;</text>
+      </Relieve>
+
+      {/* Brillo de la cera */}
+      <ellipse cx="68" cy="44" rx="30" ry="12" fill="#fff" opacity=".22" filter="url(#brillo)" transform="rotate(-28 68 44)" />
     </svg>
   );
 }
@@ -123,7 +200,7 @@ function Sobre({ invitado, personas, onAbrir }) {
         )}
         {personas > 0 && <p className="sobre-cupo">Invitación para {textoPersonas(personas)}</p>}
         <button className="sello" onClick={abrir} aria-label="Abrir la invitación">
-          <SelloTinta />
+          <SelloLacre />
         </button>
         <p className="sobre-tip">Tocá el sello para abrir</p>
       </div>
