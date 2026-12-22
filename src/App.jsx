@@ -64,6 +64,41 @@ function linkWhatsapp(numero, texto) {
 
 /* ───────── Sobre de apertura ───────── */
 
+// Sello de tinta: anillos, texto en círculo y monograma, con bordes
+// irregulares y huecos de tinta como un sello de goma real.
+function SelloTinta() {
+  const anillo = 'M100,100 m-69,0 a69,69 0 1,1 138,0 a69,69 0 1,1 -138,0';
+  return (
+    <svg viewBox="0 0 200 200" className="sello-svg" aria-hidden="true">
+      <defs>
+        <filter id="tinta" x="-8%" y="-8%" width="116%" height="116%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="ondas" />
+          <feDisplacementMap in="SourceGraphic" in2="ondas" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="borde" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="11" result="grano" />
+          <feColorMatrix in="grano" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3 0 0 0 2.55" result="huecos" />
+          <feComposite in="borde" in2="huecos" operator="in" />
+        </filter>
+        <path id="anillo-texto" d={anillo} />
+      </defs>
+      <g filter="url(#tinta)" fill="currentColor" stroke="currentColor">
+        <circle cx="100" cy="100" r="93" fill="none" strokeWidth="4.5" />
+        <circle cx="100" cy="100" r="85" fill="none" strokeWidth="1.3" />
+        <circle cx="100" cy="100" r="55" fill="none" strokeWidth="1.3" />
+        <text className="sello-ring" stroke="none">
+          <textPath href="#anillo-texto" textLength="425" lengthAdjust="spacing">
+            ESTEFI &amp; ALE · 03 · 04 · 2027 ·
+          </textPath>
+        </text>
+        <text x="100" y="108" textAnchor="middle" className="sello-mono" stroke="none">
+          E<tspan className="sello-amp" dx="2" dy="2">&amp;</tspan><tspan dx="2" dy="-2">A</tspan>
+        </text>
+        <path d="M100 133s-7-4.3-8.8-8.5c-1.3-3.1.6-6.1 3.6-6.1 1.8 0 3.1 1 3.8 2.2h.8c.7-1.2 2-2.2 3.8-2.2 3 0 4.9 3 3.6 6.1-1.8 4.2-6.8 8.5-6.8 8.5z" stroke="none" />
+        <path d="M70 100h-6M136 100h-6" strokeWidth="1.3" />
+      </g>
+    </svg>
+  );
+}
+
 function Sobre({ invitado, personas, onAbrir }) {
   const [abriendo, setAbriendo] = useState(false);
   const abrir = () => {
@@ -88,9 +123,7 @@ function Sobre({ invitado, personas, onAbrir }) {
         )}
         {personas > 0 && <p className="sobre-cupo">Invitación para {textoPersonas(personas)}</p>}
         <button className="sello" onClick={abrir} aria-label="Abrir la invitación">
-          <span>E</span>
-          <i>&amp;</i>
-          <span>A</span>
+          <SelloTinta />
         </button>
         <p className="sobre-tip">Tocá el sello para abrir</p>
       </div>
