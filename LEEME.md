@@ -4,11 +4,9 @@
 Todo lo editable está en `src/config.js` (lugares, horarios, valor, alias, WhatsApp).
 
 - **WhatsApp para confirmar:** en `whatsapp` está un botón para Estefi y otro para Ale.
-- **Música:** copiá la canción como `public/musica.mp3`. Arranca sola al abrir el sobre,
-  aparece el reproductor y un botón flotante para pausarla. Sin ese archivo no se muestran.
 - **Galería:** copiá las fotos a `public/fotos/` y ponelas en `fotos`, por ejemplo
   `['fotos/1.jpg', 'fotos/2.jpg']`. Mejor verticales y livianas (menos de 300 KB cada una).
-  Sin fotos, la galería no aparece.
+  Ahora tiene 5 fotos de prueba (de Unsplash, de uso libre): reemplazalas por las de ustedes con los mismos nombres. Sin fotos, el carrusel no aparece.
 
 ## Cantidad de personas
 Se pone al final del link:
@@ -17,9 +15,9 @@ Se pone al final del link:
     https://tudominio.com/2   → para 2
     https://tudominio.com/4   → para 4
 
-El sobre y la tarjeta muestran "Invitación para 4 personas" y en la confirmación
+La bienvenida, la sección Invitados y la tarjeta muestran "Invitación para 4 personas" y en la confirmación
 solo se puede elegir de 1 a 4. Sin número, la invitación no indica cantidad.
-(Opcional: `https://tudominio.com/4?n=Familia%20Pérez` pone además el nombre en el sobre.)
+(Opcional: `https://tudominio.com/4?n=Familia%20Pérez` pone además el nombre en la bienvenida.)
 
 La invitación tiene que estar en la raíz del dominio o de un subdominio
 (ej. `boda.tudominio.com`), no en una subcarpeta.

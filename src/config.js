@@ -30,12 +30,13 @@ export const BODA = {
 
   tarjeta: {
     valor: '$80.000',
-    alias: 'pipo.canela',
+    alias: 'aleyestefi.boda',
   },
 
   // Galería: copiá las fotos a public/fotos/ y escribí sus nombres acá.
   // Ej: ['fotos/1.jpg', 'fotos/2.jpg']. Sin fotos, la galería no se muestra.
-  fotos: [],
+  // (Ahora hay fotos de prueba de Unsplash; reemplazalas por las de ustedes.)
+  fotos: ['fotos/1.jpg', 'fotos/2.jpg', 'fotos/3.jpg', 'fotos/4.jpg', 'fotos/5.jpg'],
 
   // WhatsApp para confirmar asistencia: código de país (549) + número, sin "+".
   // Aparece un botón por cada uno.
