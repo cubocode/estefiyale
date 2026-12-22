@@ -116,11 +116,16 @@ button { cursor: pointer; }
 /* El sobre */
 .env {
   position: relative; width: min(86vw, 390px); aspect-ratio: 10 / 7;
-  perspective: 900px;
+  perspective: 700px;
 }
 .env-fondo {
   position: absolute; inset: 0; border-radius: 6px;
-  background: linear-gradient(#cfc5b1, #c2b79f);
+  background-color: #5e6b4e;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(220,228,200,.35) 1.2px, transparent 1.6px),
+    radial-gradient(circle at 75% 75%, rgba(220,228,200,.25) 1px, transparent 1.4px),
+    linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.22));
+  background-size: 12px 12px, 12px 12px, 100% 100%;
   box-shadow: 0 22px 40px -12px rgba(60,55,40,.35), 0 4px 10px rgba(60,55,40,.12);
 }
 .env-carta {
@@ -144,12 +149,21 @@ button { cursor: pointer; }
 }
 .env-solapa {
   position: absolute; left: 0; right: 0; top: 0; height: 62%; z-index: 4;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  background: linear-gradient(#f4eee4, #e7ddcb);
-  transform-origin: 50% 0;
-  transition: transform .8s cubic-bezier(.55,0,.3,1), filter .8s;
+  transform-origin: 50% 0; transform-style: preserve-3d;
+  transition: transform .95s cubic-bezier(.55,0,.25,1);
 }
-.env-solapa::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 60%, rgba(90,80,60,.12)); }
+.cara { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cara.frente { background: linear-gradient(#f4eee4, #e5dbc9); }
+.cara.frente::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(90,80,60,.14)); }
+.cara.dorso {
+  transform: rotateX(180deg);
+  background-color: #66744f;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(220,228,200,.4) 1.2px, transparent 1.6px),
+    radial-gradient(circle at 75% 75%, rgba(220,228,200,.3) 1px, transparent 1.4px),
+    linear-gradient(rgba(255,255,255,.08), rgba(0,0,0,.15));
+  background-size: 12px 12px, 12px 12px, 100% 100%;
+}
 
 /* Sello de lacre sobre la punta de la solapa */
 .sello {
@@ -187,12 +201,13 @@ button { cursor: pointer; }
 .sobre.roto .sello-mitad.izq { transform: translate(-26px, 46px) rotate(-28deg); opacity: 0; }
 .sobre.roto .sello-mitad.der { transform: translate(26px, 52px) rotate(24deg); opacity: 0; }
 .sobre.roto .sobre-tip { opacity: 0; }
-.sobre.solapa .env-solapa { transform: rotateX(180deg); filter: brightness(.9); }
+.sobre.solapa .env-solapa { transform: rotateX(-180deg); }
 .sobre.sale .env-solapa { z-index: 1; }
 .sobre.sale .env-carta { transform: translateY(-62%); }
 .sobre.sale .sobre-encabezado { opacity: 0; transform: translateY(-14px); }
-.sobre.fin { opacity: 0; }
-.sobre.fin .env-carta { transform: translateY(-62%) scale(1.12); }
+.env { transition: transform .7s cubic-bezier(.5,0,.7,.4), opacity .5s; }
+.sobre.fin { opacity: 0; transition: opacity .6s ease .1s; }
+.sobre.fin .env { transform: translateY(18px) scale(.97); }
 .sobre.simple { opacity: 0; transition: opacity .5s; }
 
 /* ───── Portada ───── */

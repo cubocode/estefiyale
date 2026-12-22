@@ -191,11 +191,6 @@ function Sobre({ invitado, personas, onAbrir, onFin }) {
   const abrir = () => {
     if (etapa) return;
     onAbrir();
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setEtapa('simple');
-      setTimeout(onFin, 600);
-      return;
-    }
     ETAPAS.forEach(([e, t]) => setTimeout(() => setEtapa(e), t));
     setTimeout(onFin, DURACION);
   };
@@ -228,7 +223,10 @@ function Sobre({ invitado, personas, onAbrir, onFin }) {
           <span>03 · 04 · 2027</span>
         </div>
         <div className="env-frente" />
-        <div className="env-solapa" />
+        <div className="env-solapa">
+          <div className="cara frente" />
+          <div className="cara dorso" />
+        </div>
         <button className="sello" onClick={abrir} aria-label="Abrir la invitación">
           <span className="sello-mitad izq"><SelloLacre /></span>
           <span className="sello-mitad der"><SelloLacre /></span>
@@ -721,12 +719,6 @@ function Invitacion({ invitado, personas }) {
           <p className="reveal texto">
             El blanco y los colores pasteles están reservados para la novia.
           </p>
-          <div className="paleta reveal" aria-label="Colores reservados para la novia">
-            {['#ffffff', '#f7f2e7', '#efe4d0', '#e9dcc5', '#f3e6e3'].map((c) => (
-              <span key={c} style={{ background: c }} />
-            ))}
-          </div>
-          <p className="paleta-nota reveal">Estos tonos, ¡mejor dejarlos para Estefi! 🤍</p>
         </section>
 
         {/* TARJETA */}
