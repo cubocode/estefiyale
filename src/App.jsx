@@ -131,6 +131,36 @@ function Cargando({ saliendo }) {
   );
 }
 
+/* ───────── Calendario ───────── */
+
+function Calendario() {
+  const y = 2027, mes = 3; // abril
+  const offset = (new Date(y, mes, 1).getDay() + 6) % 7; // semana empieza en lunes
+  const dias = new Date(y, mes + 1, 0).getDate();
+  const celdas = [...Array(offset).fill(null), ...Array.from({ length: dias }, (_, i) => i + 1)];
+  return (
+    <div className="calendario">
+      <p className="cal-mes">Abril</p>
+      <div className="cal-grid">
+        {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => (
+          <b key={i}>{d}</b>
+        ))}
+        {celdas.map((n, i) =>
+          n === 3 ? (
+            <span key={i} className="cal-dia elegido">
+              <Corazon className="cal-corazon" />
+              <em>{n}</em>
+            </span>
+          ) : (
+            <span key={i} className="cal-dia">{n || ''}</span>
+          )
+        )}
+      </div>
+      <p className="cal-anio">2027</p>
+    </div>
+  );
+}
+
 /* ───────── Bienvenida ───────── */
 
 function Bienvenida({ personas, invitado, onEntrar }) {
@@ -332,7 +362,7 @@ function Confirmacion({ invitado, personas }) {
             <label>
               Menú especial
               <select value={f.menu} onChange={set('menu')}>
-                {['Ninguna', 'Vegetariano', 'Vegano', 'Celíaco (sin TACC)', 'Otro (lo aclaro abajo)'].map((o) => <option key={o}>{o}</option>)}
+                {['Ninguna', 'Vegetariano', 'Celíaco (sin TACC)', 'Otro (lo aclaro abajo)'].map((o) => <option key={o}>{o}</option>)}
               </select>
             </label>
           </div>
@@ -482,8 +512,20 @@ function Invitacion({ invitado, personas }) {
           <div className="reveal"><Corazon className="corazon-oro" /></div>
         </section>
 
-        {/* INVITADOS */}
+        {/* CALENDARIO */}
         <Bloque tono="gris" flores>
+          <div className="reveal">
+            <Calendario />
+          </div>
+          <p className="fecha-larga reveal">{BODA.fechaTexto}</p>
+          <p className="fecha-hora reveal">17:00 hs · Monteros, Tucumán</p>
+          <div className="reveal">
+            <Agendar />
+          </div>
+        </Bloque>
+
+        {/* INVITADOS */}
+        <Bloque tono="blanco" flores>
           {personas > 0 && <div className="circulo-oro reveal">{personas}</div>}
           <h2 className="titulo reveal">{personas === 1 ? 'Invitado' : 'Invitados'}</h2>
           {personas > 0 && <p className="nota reveal">(invitación para {textoPersonas(personas)})</p>}
@@ -514,12 +556,6 @@ function Invitacion({ invitado, personas }) {
             </article>
           ))}
         </section>
-
-        {/* CONFIRMACIÓN (acceso rápido, como en el ejemplo) */}
-        <Bloque tono="gris" flores>
-          <Titulo sub="Es importante que confirmes tu asistencia">Confirmación de asistencia</Titulo>
-          <a className="btn reveal" href="#confirmar">Confirmar asistencia</a>
-        </Bloque>
 
         {/* CARRUSEL */}
         {BODA.fotos.length > 0 && (

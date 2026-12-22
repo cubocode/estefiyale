@@ -127,7 +127,7 @@ p { text-wrap: pretty; }
 .bloque:not(:has(.bloque-flores)) .bloque-contenido { padding-top: 3.5rem; }
 /* el bloque siguiente “tapa” el anterior con su borde: el que sigue a uno gris lleva fondo blanco */
 .bloque + .seccion, .bloque + .cierre { margin-top: 0; }
-.bloque + .seccion::before, .bloque + .cierre::before {
+.bloque.gris + .seccion::before, .bloque.gris + .cierre::before {
   content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 22px;
   background: var(--gris);
   -webkit-mask: var(--mascara-borde) top / 100% 100% no-repeat; mask: var(--mascara-borde) top / 100% 100% no-repeat;
@@ -347,3 +347,17 @@ p { text-wrap: pretty; }
 .timeline li.in .tl-icono { animation: flotar 4s ease-in-out 2.4s infinite; }
 .timeline li:nth-child(even).in .tl-icono { animation-delay: 3.2s; }
 @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* ───── Calendario ───── */
+.calendario { max-width: 320px; width: 100%; margin: 0 auto; }
+.bloque-contenido > .reveal:has(.calendario) { width: 100%; }
+.cal-mes { font-family: var(--serif); font-size: 2.6rem; line-height: 1.1; color: var(--tinta); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: .25rem 0; margin-top: 1.2rem; }
+.cal-grid b { font-weight: 600; font-size: .78rem; color: var(--oro); padding-bottom: .4rem; }
+.cal-dia { height: 38px; display: grid; place-items: center; font-size: 1.05rem; position: relative; color: var(--tinta); }
+.cal-dia.elegido { color: #fff; }
+.cal-corazon { position: absolute; width: 42px; max-width: none; color: var(--oro); fill: var(--oro); animation: latido 1.6s ease-in-out infinite; }
+.cal-dia.elegido em { position: relative; font-style: normal; font-weight: 600; }
+.cal-anio { font-family: var(--serif); letter-spacing: .5em; font-size: 1rem; color: var(--oro); margin-top: .8rem; padding-left: .5em; }
+.fecha-larga { font-family: var(--serif); font-size: 1.5rem; color: var(--tinta); margin-top: 1.4rem; }
+.fecha-hora { color: var(--oro); margin: .2rem 0 1.2rem; }
