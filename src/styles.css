@@ -361,3 +361,12 @@ p { text-wrap: pretty; }
 .cal-anio { font-family: var(--serif); letter-spacing: .5em; font-size: 1rem; color: var(--oro); margin-top: .8rem; padding-left: .5em; }
 .fecha-larga { font-family: var(--serif); font-size: 1.5rem; color: var(--tinta); margin-top: 1.4rem; }
 .fecha-hora { color: var(--oro); margin: .2rem 0 1.2rem; }
+
+/* ───── Versículo de la portada ───── */
+.versiculo { max-width: 32ch; margin: 1.8rem auto 0; }
+.versiculo figcaption { font-family: var(--serif); font-size: 1.7rem; color: var(--oro); line-height: 1.2; }
+.versiculo-adorno { display: flex; align-items: center; justify-content: center; gap: .6rem; margin: .8rem 0 1.1rem; color: var(--oro-linea); }
+.versiculo-adorno span { flex: 0 1 70px; height: 1px; background: currentColor; }
+.versiculo-adorno svg { width: 50px; fill: none; stroke: currentColor; stroke-width: 1; }
+.versiculo blockquote p { font-size: 1.04rem; line-height: 1.6; color: var(--tinta); }
+.versiculo blockquote p + p { margin-top: .5rem; }

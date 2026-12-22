@@ -492,13 +492,22 @@ function Invitacion({ invitado, personas }) {
               <Ramita />
             </div>
             <Nombres />
-            <span className="linea-oro" />
-            <p className="subtitulo-oro">Nuestra Boda</p>
-            <blockquote className="frase">
-              <span className="comillas" aria-hidden="true">“</span>
-              Después de cada mate compartido, cada viaje y cada sueño construido de la mano, decidimos dar el paso más lindo de nuestra historia
-              <span className="comillas" aria-hidden="true">”</span>
-            </blockquote>
+            <figure className="versiculo">
+              <figcaption>1 Corintios 13:4-7</figcaption>
+              <div className="versiculo-adorno" aria-hidden="true">
+                <span />
+                <svg viewBox="0 0 60 16">
+                  <path d="M12 13S7 9.8 7 6.6C7 5 8.2 4 9.5 4c1 0 1.9.6 2.5 1.5.6-.9 1.5-1.5 2.5-1.5C15.8 4 17 5 17 6.6 17 9.8 12 13 12 13ZM30 15S22 10 22 5.2C22 2.8 23.9 1 26 1c1.6 0 3 .9 4 2.4 1-1.5 2.4-2.4 4-2.4 2.1 0 4 1.8 4 4.2C38 10 30 15 30 15ZM48 13S43 9.8 43 6.6C43 5 44.2 4 45.5 4c1 0 1.9.6 2.5 1.5.6-.9 1.5-1.5 2.5-1.5C51.8 4 53 5 53 6.6 53 9.8 48 13 48 13Z" />
+                </svg>
+                <span />
+              </div>
+              <blockquote>
+                <p>El amor es paciente y bondadoso. El amor no es envidioso ni presumido ni orgulloso.</p>
+                <p>No se comporta con rudeza, no es egoísta, no se enoja fácilmente, no guarda rencor.</p>
+                <p>El amor no se deleita en la maldad, sino que se regocija con la verdad.</p>
+                <p>Todo lo disculpa, todo lo cree, todo lo espera, todo lo soporta.</p>
+              </blockquote>
+            </figure>
           </div>
           <Guirnalda abajo />
         </header>
