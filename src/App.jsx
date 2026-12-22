@@ -176,18 +176,37 @@ function SelloLacre() {
   );
 }
 
-function Sobre({ invitado, personas, onAbrir }) {
-  const [abriendo, setAbriendo] = useState(false);
+// Apertura en etapas: el sello se parte → la solapa se dobla hacia atrás →
+// sube la tarjeta → todo se desvanece y aparece la portada.
+const ETAPAS = [
+  ['roto', 0],
+  ['solapa', 450],
+  ['sale', 1150],
+  ['fin', 2100],
+];
+const DURACION = 2700;
+
+function Sobre({ invitado, personas, onAbrir, onFin }) {
+  const [etapa, setEtapa] = useState('');
   const abrir = () => {
-    if (abriendo) return;
-    setAbriendo(true);
+    if (etapa) return;
     onAbrir();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setEtapa('simple');
+      setTimeout(onFin, 600);
+      return;
+    }
+    ETAPAS.forEach(([e, t]) => setTimeout(() => setEtapa(e), t));
+    setTimeout(onFin, DURACION);
   };
+  const paso = ['roto', 'solapa', 'sale', 'fin'].indexOf(etapa);
+  const clases = ['sobre', etapa === 'simple' ? 'simple' : '']
+    .concat(['roto', 'solapa', 'sale', 'fin'].filter((_, i) => i <= paso))
+    .join(' ');
+
   return (
-    <div className={`sobre ${abriendo ? 'abierto' : ''}`} role="dialog" aria-label="Invitación">
-      <div className="sobre-solapa arriba" />
-      <div className="sobre-solapa abajo" />
-      <div className="sobre-centro">
+    <div className={clases} role="dialog" aria-label="Invitación">
+      <div className="sobre-encabezado">
         {invitado ? (
           <p className="sobre-para">
             <span>Para</span>
@@ -199,11 +218,24 @@ function Sobre({ invitado, personas, onAbrir }) {
           </p>
         )}
         {personas > 0 && <p className="sobre-cupo">Invitación para {textoPersonas(personas)}</p>}
-        <button className="sello" onClick={abrir} aria-label="Abrir la invitación">
-          <SelloLacre />
-        </button>
-        <p className="sobre-tip">Tocá el sello para abrir</p>
       </div>
+
+      <div className="env">
+        <div className="env-fondo" />
+        <div className="env-carta">
+          <Ramita className="env-carta-rama" />
+          <p className="script">Estefi &amp; Ale</p>
+          <span>03 · 04 · 2027</span>
+        </div>
+        <div className="env-frente" />
+        <div className="env-solapa" />
+        <button className="sello" onClick={abrir} aria-label="Abrir la invitación">
+          <span className="sello-mitad izq"><SelloLacre /></span>
+          <span className="sello-mitad der"><SelloLacre /></span>
+        </button>
+      </div>
+
+      <p className="sobre-tip">Tocá el sello para abrir</p>
     </div>
   );
 }
@@ -563,7 +595,6 @@ function Invitacion({ invitado, personas }) {
   const abrir = () => {
     const a = audioRef.current;
     if (a && musica) a.play().catch(() => {});
-    setTimeout(() => setAbierto(true), 1100);
   };
 
   const copiarAlias = async () => {
@@ -578,7 +609,7 @@ function Invitacion({ invitado, personas }) {
       {/* Para música: poner un archivo "musica.mp3" en la carpeta public/ */}
       <audio ref={audioRef} src={import.meta.env.BASE_URL + 'musica.mp3'} loop preload="auto" onCanPlay={() => setMusica(true)} />
 
-      {!abierto && <Sobre invitado={invitado} personas={personas} onAbrir={abrir} />}
+      {!abierto && <Sobre invitado={invitado} personas={personas} onAbrir={abrir} onFin={() => setAbierto(true)} />}
       {abierto && <Petalos />}
       {abierto && musica && <MusicaFlotante audioRef={audioRef} />}
 
