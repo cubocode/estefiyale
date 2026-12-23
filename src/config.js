@@ -36,7 +36,7 @@ export const BODA = {
 
   // Galería: copiá las fotos a public/fotos/ y escribí sus nombres acá.
   // Ej: ['fotos/1.jpg', 'fotos/2.jpg']. Sin fotos, la galería no se muestra.
-  fotos: ['fotos/1.webp', 'fotos/2.webp', 'fotos/3.webp'],
+  fotos: ['fotos/1.webp', 'fotos/3.webp', 'fotos/2.webp'],
 
   // WhatsApp para confirmar asistencia: código de país (549) + número, sin "+".
   // Aparece un botón por cada uno.
