@@ -6,7 +6,7 @@ Todo lo editable está en `src/config.js` (lugares, horarios, valor, alias, What
 - **WhatsApp para confirmar:** en `whatsapp` está un botón para Estefi y otro para Ale.
 - **Galería:** copiá las fotos a `public/fotos/` y ponelas en `fotos`, por ejemplo
   `['fotos/1.jpg', 'fotos/2.jpg']`. Mejor verticales y livianas (menos de 300 KB cada una).
-  Ahora tiene 5 fotos de prueba (de Unsplash, de uso libre): reemplazalas por las de ustedes con los mismos nombres. Sin fotos, el carrusel no aparece.
+  Sin fotos, el carrusel no aparece. A las fotos se les aplica un filtro cálido suave para que combinen con el dorado.
 
 ## Cantidad de personas
 Se pone al final del link:
