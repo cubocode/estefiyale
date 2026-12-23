@@ -370,3 +370,9 @@ p { text-wrap: pretty; }
 .versiculo-adorno svg { width: 50px; fill: none; stroke: currentColor; stroke-width: 1; }
 .versiculo blockquote p { font-size: 1.04rem; line-height: 1.6; color: var(--tinta); }
 .versiculo blockquote p + p { margin-top: .5rem; }
+
+/* Versículo en cursiva, como la imagen */
+.versiculo { max-width: 34ch; }
+.versiculo blockquote p { font-family: 'Great Vibes', cursive; font-size: 1.55rem; line-height: 1.5; }
+.versiculo blockquote p + p { margin-top: .3rem; }
+.versiculo figcaption { font-family: 'Great Vibes', cursive; font-size: 2rem; }
