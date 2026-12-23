@@ -178,10 +178,9 @@ function Bienvenida({ personas, invitado, onSalir, onEntrar }) {
         <Nombres />
         <span className="linea-oro" />
         <p className="subtitulo-oro">Nuestra Boda</p>
-        {(invitado || personas > 0) && (
+        {invitado && (
           <p className="bienvenida-para">
-            {invitado && <strong>{invitado}</strong>}
-            {personas > 0 && <span>Invitación para {textoPersonas(personas)}</span>}
+            <strong>{invitado}</strong>
           </p>
         )}
         <button className="btn" onClick={entrar}>Ingresar</button>
@@ -527,7 +526,6 @@ function Invitacion({ invitado, personas }) {
             <Calendario />
           </div>
           <p className="fecha-larga reveal">{BODA.fechaTexto}</p>
-          <p className="fecha-hora reveal">17:00 hs · Monteros, Tucumán</p>
           <div className="reveal">
             <Agendar />
           </div>
@@ -631,6 +629,7 @@ function Invitacion({ invitado, personas }) {
             <p className="pago-fila valor">
               <small>Valor por persona</small>
               {BODA.tarjeta.valor}
+              <span className="pago-ninos">{BODA.tarjeta.ninos}</span>
             </p>
             <p className="pago-fila">
               <small>Alias</small>
@@ -658,7 +657,7 @@ function Invitacion({ invitado, personas }) {
             <Nombres chico />
             <p className="cierre-fecha">03 · 04 · 2027</p>
           </div>
-          <p className="firma">Hecho con amor · Cubo</p>
+          <p className="firma">Hecho con amor · <a href="https://www.cubocode.com.ar" target="_blank" rel="noopener noreferrer">Cubo</a></p>
         </footer>
       </main>
     </>
