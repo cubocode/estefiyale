@@ -626,14 +626,8 @@ function Invitacion({ invitado, personas }) {
           </svg></Animado></div>
           <Titulo sub={personas > 1 ? 'Para acompañarnos les pedimos que abonen el valor de su tarjeta' : 'Para acompañarnos te pedimos que abones el valor de tu tarjeta'}>Tarjeta</Titulo>
           <div className="pago reveal">
-            {personas > 0 && (
-              <p className="pago-fila">
-                <small>{personas > 1 ? 'Su invitación es para' : 'Tu invitación es para'}</small>
-                {textoPersonas(personas)}
-              </p>
-            )}
             <p className="pago-fila valor">
-              <small>{personas > 1 ? 'Valor por persona' : 'Valor de la tarjeta'}</small>
+              <small>Valor por persona</small>
               {BODA.tarjeta.valor}
             </p>
             <p className="pago-fila">
