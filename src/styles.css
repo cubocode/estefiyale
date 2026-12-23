@@ -364,8 +364,8 @@ p { text-wrap: pretty; }
 
 /* ───── Versículo de la portada ───── */
 .versiculo { max-width: 32ch; margin: 1.8rem auto 0; }
-.versiculo figcaption { font-family: var(--serif); font-size: 1.7rem; color: var(--oro); line-height: 1.2; }
-.versiculo-adorno { display: flex; align-items: center; justify-content: center; gap: .6rem; margin: .8rem 0 1.1rem; color: var(--oro-linea); }
+.versiculo figcaption { font-family: var(--serif); font-size: 1.35rem; color: var(--oro); line-height: 1.2; }
+.versiculo-adorno { display: flex; align-items: center; justify-content: center; gap: .6rem; margin: 1.2rem 0 .6rem; color: var(--oro-linea); }
 .versiculo-adorno span { flex: 0 1 70px; height: 1px; background: currentColor; }
 .versiculo-adorno svg { width: 50px; fill: none; stroke: currentColor; stroke-width: 1; }
 .versiculo blockquote p { font-size: 1.04rem; line-height: 1.6; color: var(--tinta); }

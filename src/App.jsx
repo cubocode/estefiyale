@@ -493,7 +493,12 @@ function Invitacion({ invitado, personas }) {
             </div>
             <Nombres />
             <figure className="versiculo">
-              <figcaption>1 Corintios 13:4-7</figcaption>
+              <blockquote>
+                <p>El amor es paciente y bondadoso. El amor no es envidioso ni presumido ni orgulloso.</p>
+                <p>No se comporta con rudeza, no es egoísta, no se enoja fácilmente, no guarda rencor.</p>
+                <p>El amor no se deleita en la maldad, sino que se regocija con la verdad.</p>
+                <p>Todo lo disculpa, todo lo cree, todo lo espera, todo lo soporta.</p>
+              </blockquote>
               <div className="versiculo-adorno" aria-hidden="true">
                 <span />
                 <svg viewBox="0 0 60 16">
@@ -501,12 +506,7 @@ function Invitacion({ invitado, personas }) {
                 </svg>
                 <span />
               </div>
-              <blockquote>
-                <p>El amor es paciente y bondadoso. El amor no es envidioso ni presumido ni orgulloso.</p>
-                <p>No se comporta con rudeza, no es egoísta, no se enoja fácilmente, no guarda rencor.</p>
-                <p>El amor no se deleita en la maldad, sino que se regocija con la verdad.</p>
-                <p>Todo lo disculpa, todo lo cree, todo lo espera, todo lo soporta.</p>
-              </blockquote>
+              <figcaption>1 Corintios 13:4-7</figcaption>
             </figure>
           </div>
           <Guirnalda abajo />
