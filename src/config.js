@@ -31,6 +31,7 @@ export const BODA = {
   tarjeta: {
     valor: '$80.000',
     ninos: 'Niños menores de 5 años no pagan. De 6 a 11 años pagan la mitad ($40.000).',
+    plazo: '10 de marzo de 2027',
     alias: 'aleyestefi.boda',
   },
 

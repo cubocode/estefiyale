@@ -408,3 +408,6 @@ p { text-wrap: pretty; }
 .nombres span { font-family: 'Great Vibes', cursive; font-size: 4.6rem; line-height: 1.15; letter-spacing: 0; }
 .nombres.chico span { font-size: 3.4rem; }
 @media (max-width: 360px) { .nombres span { font-size: 3.9rem; } .nombres.chico span { font-size: 3rem; } }
+
+/* Plazo para abonar la tarjeta, como detalle sutil */
+.pago-plazo { margin: 1rem 0 0; font-family: var(--sans); font-style: italic; font-size: .88rem; line-height: 1.45; color: var(--gris-texto, #8a8580); text-wrap: balance; }

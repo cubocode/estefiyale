@@ -637,6 +637,9 @@ function Invitacion({ invitado, personas }) {
             <button className="btn" onClick={copiarAlias}>
               {copiado ? '¡Copiado! ✓' : 'Copiar alias'}
             </button>
+            <p className="pago-plazo">
+              {personas > 1 ? 'Pueden abonarla' : 'Podés abonarla'} con tranquilidad hasta el {BODA.tarjeta.plazo}.
+            </p>
           </div>
         </Bloque>
 
