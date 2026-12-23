@@ -537,7 +537,7 @@ function Invitacion({ invitado, personas }) {
           <h2 className="titulo reveal">{personas === 1 ? 'Invitado' : 'Invitados'}</h2>
           {personas > 0 && <p className="nota reveal">(invitación para {textoPersonas(personas)})</p>}
           {invitado && <p className="chip reveal">{invitado}</p>}
-          <p className="subtitulo reveal">Queremos compartir este día tan especial con vos.</p>
+          <p className="subtitulo reveal">Queremos compartir este día tan especial con {personas > 1 ? 'ustedes' : 'vos'}.</p>
         </Bloque>
 
         {/* CEREMONIA Y FIESTA */}
@@ -624,11 +624,11 @@ function Invitacion({ invitado, personas }) {
             <path d="M14 36v20h36V36M32 26v30" />
             <path d="M32 26c-4-8-14-12-14-5 0 4 7 5 14 5zM32 26c4-8 14-12 14-5 0 4-7 5-14 5z" />
           </svg></Animado></div>
-          <Titulo sub="Para acompañarnos te pedimos que abones el valor de tu tarjeta">Tarjeta</Titulo>
+          <Titulo sub={personas > 1 ? 'Para acompañarnos les pedimos que abonen el valor de su tarjeta' : 'Para acompañarnos te pedimos que abones el valor de tu tarjeta'}>Tarjeta</Titulo>
           <div className="pago reveal">
             {personas > 0 && (
               <p className="pago-fila">
-                <small>Tu invitación es para</small>
+                <small>{personas > 1 ? 'Su invitación es para' : 'Tu invitación es para'}</small>
                 {textoPersonas(personas)}
               </p>
             )}
@@ -648,7 +648,7 @@ function Invitacion({ invitado, personas }) {
 
         {/* FORMULARIO DE CONFIRMACIÓN */}
         <section className="seccion" id="confirmar">
-          <Titulo sub="Confirmanos tu asistencia, ¡nos ayuda muchísimo con la organización!">¿Nos acompañás?</Titulo>
+          <Titulo sub={personas > 1 ? 'Confírmennos su asistencia, ¡nos ayuda muchísimo con la organización!' : 'Confirmanos tu asistencia, ¡nos ayuda muchísimo con la organización!'}>{personas > 1 ? '¿Nos acompañan?' : '¿Nos acompañás?'}</Titulo>
           <div className="reveal">
             <Confirmacion invitado={invitado} personas={personas} />
           </div>
