@@ -638,7 +638,9 @@ function Invitacion({ invitado, personas }) {
               {copiado ? '¡Copiado! ✓' : 'Copiar alias'}
             </button>
             <p className="pago-plazo">
-              {personas > 1 ? 'Pueden abonarla' : 'Podés abonarla'} con tranquilidad hasta el {BODA.tarjeta.plazo}.
+              {personas > 1
+                ? `Si la abonan antes del ${BODA.tarjeta.valorHasta}, mantienen este valor; después tiene un recargo. Igual, pueden hacerlo con tranquilidad hasta el ${BODA.tarjeta.plazo}.`
+                : `Si la abonás antes del ${BODA.tarjeta.valorHasta}, mantenés este valor; después tiene un recargo. Igual, podés hacerlo con tranquilidad hasta el ${BODA.tarjeta.plazo}.`}
             </p>
           </div>
         </Bloque>
