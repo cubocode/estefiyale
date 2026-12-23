@@ -163,11 +163,12 @@ function Calendario() {
 
 /* ───────── Bienvenida ───────── */
 
-function Bienvenida({ personas, invitado, onEntrar }) {
+function Bienvenida({ personas, invitado, onSalir, onEntrar }) {
   const [saliendo, setSaliendo] = useState(false);
   const entrar = () => {
     setSaliendo(true);
-    setTimeout(onEntrar, 700);
+    onSalir(); // la portada empieza a aparecer mientras se va la bienvenida
+    setTimeout(onEntrar, 900);
   };
   return (
     <div className={`bienvenida papel ${saliendo ? 'saliendo' : ''}`} role="dialog" aria-label="Bienvenida">
@@ -448,6 +449,7 @@ export default function App() {
 
 function Invitacion({ invitado, personas }) {
   const [adentro, setAdentro] = useState(false);
+  const [entrando, setEntrando] = useState(false);
   const [carga, setCarga] = useState('si'); // si → saliendo → no
   useEffect(() => {
     // Late al menos 1,6 s y espera a que estén las letras
@@ -479,9 +481,9 @@ function Invitacion({ invitado, personas }) {
   return (
     <>
       {carga !== 'no' && <Cargando saliendo={carga === 'saliendo'} />}
-      {!adentro && carga !== 'si' && <Bienvenida personas={personas} invitado={invitado} onEntrar={() => setAdentro(true)} />}
+      {!adentro && carga !== 'si' && <Bienvenida personas={personas} invitado={invitado} onSalir={() => setEntrando(true)} onEntrar={() => setAdentro(true)} />}
 
-      <main className={`invitacion papel ${adentro ? 'adentro' : ''}`}>
+      <main className={`invitacion papel ${entrando ? 'adentro' : 'esperando'}`}>
         {/* PORTADA */}
         <header className="portada">
           <Guirnalda />

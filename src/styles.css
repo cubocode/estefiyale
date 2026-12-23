@@ -376,3 +376,13 @@ p { text-wrap: pretty; }
 .versiculo blockquote p { font-family: 'Great Vibes', cursive; font-size: 1.85rem; line-height: 1.45; }
 .versiculo blockquote p + p { margin-top: .3rem; }
 .versiculo figcaption { font-family: 'Great Vibes', cursive; font-size: 2rem; }
+
+/* La portada queda oculta detrás de la bienvenida y aparece una sola vez, mientras esta se desvanece */
+.esperando .portada-centro > * { opacity: 0; }
+.bienvenida { transition: opacity .9s ease; }
+.bienvenida.saliendo { transform: none; }
+.bienvenida-centro { transition: opacity .35s ease, transform .35s ease; }
+.bienvenida.saliendo .bienvenida-centro { opacity: 0; transform: translateY(-10px); }
+.adentro .portada-centro > :nth-child(1) { animation-delay: .3s; }
+.adentro .portada-centro > :nth-child(2) { animation-delay: .42s; }
+.adentro .portada-centro > :nth-child(3) { animation-delay: .56s; }
