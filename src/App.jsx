@@ -504,7 +504,7 @@ function Invitacion({ invitado, personas }) {
                 </svg>
                 <span />
               </div>
-              <figcaption>1 Corintios 13:4-7</figcaption>
+              <figcaption>Corintios 13:4-7</figcaption>
             </figure>
           </div>
           <Guirnalda abajo />
