@@ -403,3 +403,8 @@ p { text-wrap: pretty; }
 }
 /* proporción de las fotos de celular (3:4): casi no se recortan */
 .carrusel-foto { aspect-ratio: 3 / 4; }
+
+/* Nombres en letra de carta (inicio, portada y cierre) */
+.nombres span { font-family: 'Great Vibes', cursive; font-size: 4.6rem; line-height: 1.15; letter-spacing: 0; }
+.nombres.chico span { font-size: 3.4rem; }
+@media (max-width: 360px) { .nombres span { font-size: 3.9rem; } .nombres.chico span { font-size: 3rem; } }

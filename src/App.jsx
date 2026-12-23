@@ -89,7 +89,7 @@ function descargarIcs() {
     'BEGIN:VALARM',
     'TRIGGER:-P1D',
     'ACTION:DISPLAY',
-    'DESCRIPTION:¡Mañana es el casamiento de Estefi & Ale!',
+    'DESCRIPTION:¡Mañana es el casamiento de Estefi & Alejandro!',
     'END:VALARM',
     'END:VEVENT',
     'END:VCALENDAR',
@@ -174,7 +174,6 @@ function Bienvenida({ personas, invitado, onSalir, onEntrar }) {
     <div className={`bienvenida papel ${saliendo ? 'saliendo' : ''}`} role="dialog" aria-label="Bienvenida">
       <Guirnalda />
       <div className="bienvenida-centro">
-        <p className="bienvenida-hola">Tenemos algo que contarte…</p>
         <Nombres />
         <span className="linea-oro" />
         <p className="subtitulo-oro">Nuestra Boda</p>

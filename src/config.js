@@ -4,9 +4,9 @@
 // ─────────────────────────────────────────────────────────────
 
 export const BODA = {
-  novios: 'Estefi & Ale',
+  novios: 'Estefi & Alejandro',
   novia: 'Estefi',
-  novio: 'Ale',
+  novio: 'Alejandro',
 
   // Fecha y hora de la ceremonia (hora de Argentina, -03:00)
   fecha: '2027-04-03T17:00:00-03:00',
@@ -42,6 +42,6 @@ export const BODA = {
   // Aparece un botón por cada uno.
   whatsapp: [
     { nombre: 'Estefi', numero: '5493863416182' },
-    { nombre: 'Ale', numero: '5493863510790' },
+    { nombre: 'Alejandro', numero: '5493863510790' },
   ],
 };
