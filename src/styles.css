@@ -372,7 +372,7 @@ p { text-wrap: pretty; }
 .versiculo blockquote p + p { margin-top: .5rem; }
 
 /* Versículo en cursiva, como la imagen */
-.versiculo { max-width: 34ch; }
-.versiculo blockquote p { font-family: 'Great Vibes', cursive; font-size: 1.55rem; line-height: 1.5; }
+.versiculo { max-width: 30ch; }
+.versiculo blockquote p { font-family: 'Great Vibes', cursive; font-size: 1.85rem; line-height: 1.45; }
 .versiculo blockquote p + p { margin-top: .3rem; }
 .versiculo figcaption { font-family: 'Great Vibes', cursive; font-size: 2rem; }

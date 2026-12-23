@@ -494,9 +494,7 @@ function Invitacion({ invitado, personas }) {
             <Nombres />
             <figure className="versiculo">
               <blockquote>
-                <p>El amor es paciente y bondadoso. El amor no es envidioso ni presumido ni orgulloso.</p>
-                <p>No se comporta con rudeza, no es egoísta, no se enoja fácilmente, no guarda rencor.</p>
-                <p>El amor no se deleita en la maldad, sino que se regocija con la verdad.</p>
+                <p>El amor es paciente y bondadoso.</p>
                 <p>Todo lo disculpa, todo lo cree, todo lo espera, todo lo soporta.</p>
               </blockquote>
               <div className="versiculo-adorno" aria-hidden="true">
